@@ -98,14 +98,15 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
+#        'ENGINE': 'django.db.backends.sqlite3',
 #        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
-#        'ENGINE': 'django.db.backends.mysql',
+#        'ENGINE': 'django.db.backends.postgresql',
+        'ENGINE': 'django.db.backends.mysql',
         'NAME': 'linux_mgmt',
         'USER': 'sadashiv',
         'PASSWORD': 'Sadashiv@123',
-        'HOST':'db',
-        'PORT':'5432',
+        'HOST':'sadashiv.lab.local',
+        'PORT':'3306',
     }
 }
 
@@ -158,7 +159,8 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 STATIC_URL = '/static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATIC_ROOT = '/usr/share/nginx/html/static/'
 #STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 
 

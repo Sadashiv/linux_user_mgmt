@@ -62,12 +62,17 @@ sudo mysql
 mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
 exit
 mysql -u root -p
-mysql> CREATE USER 'username'@'host' IDENTIFIED WITH authentication_plugin BY 'password';
+mysql> CREATE USER 'sadashiv'@'host' IDENTIFIED WITH authentication_plugin BY 'password';
 mysql> CREATE USER 'sammy'@'localhost' IDENTIFIED BY 'password';
 
 Create database:
-mysql> create database djangodb;
+CREATE DATABASE linux_mgmt;
 
+CREATE USER 'sadashiv'@'localhost' IDENTIFIED BY 'Sadashiv@123';
+
+GRANT ALL PRIVILEGES ON linux_mgmt.* TO 'sadashiv'@'localhost';
+
+FLUSH PRIVILEGES;
 $ ./usr/bin/python3 manage.py makemigrations usermgmt
 $ ./usr/bin/python3 manage.py migrate usermgmt
 

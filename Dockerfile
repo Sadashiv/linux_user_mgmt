@@ -1,6 +1,8 @@
 #FROM python:3.12.0
 FROM python:3.12-slim-bookworm
 
+ENV PYTHONUNBUFFERED=1
+
 EXPOSE 8000
 
 # Set Python output is sent straight to terminal to see the output in realtime.
